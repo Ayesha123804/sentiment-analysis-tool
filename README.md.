@@ -1,0 +1,119 @@
+# 😊 Sentiment Analysis Tool
+
+## 📌 Project Description
+The Sentiment Analysis Tool is a Machine Learning based web application that analyzes product reviews, restaurant reviews, and social media posts to identify the sentiment expressed in the text.
+
+The application classifies the input text into three categories:
+- Positive 😊
+- Negative 😞
+- Neutral 😐
+
+This project uses Natural Language Processing (NLP) techniques and Machine Learning algorithms to perform sentiment classification.
+
+## 🎯 Objectives
+- To analyze textual reviews using Machine Learning.
+- To classify text into positive, negative, and neutral sentiments.
+- To preprocess text data using NLP techniques.
+- To build an interactive web application using Streamlit.
+
+## 🛠️ Technologies Used
+- Python
+- Machine Learning
+- Natural Language Processing (NLP)
+- Scikit-learn
+- NLTK
+- Pandas
+- TF-IDF
+- Streamlit
+
+## ✨ Features
+- Sentiment classification of text reviews.
+- Text preprocessing and cleaning.
+- TF-IDF feature extraction.
+- Logistic Regression and SVM model comparison.
+- Interactive user interface.
+- Supports product, restaurant, and general reviews.
+
+## ⚙️ Project Workflow
+1. Dataset collection
+2. Text preprocessing
+3. Tokenization and stopword removal
+4. TF-IDF feature extraction
+5. Machine Learning model training
+6. Model evaluation
+7. Sentiment prediction
+8. Streamlit web application
+
+## 📂 Project Structure
+
+```text
+sentiment-analysis-tool/
+│
+├── app.py
+├── dataset.py
+├── preprocessing.py
+├── tfidf.py
+├── model.py
+├── improved_model.py
+├── sentiment_model.pkl
+└── README.md
+```
+
+## 🚀 Installation and Execution
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Ayesha123804/sentiment-analysis-tool.git
+```
+
+### Step 2: Navigate to the Project Folder
+
+```bash
+cd sentiment-analysis-tool
+```
+
+### Step 3: Install Required Libraries
+
+```bash
+pip install pandas numpy scikit-learn nltk streamlit joblib
+```
+
+### Step 4: Run the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+### Step 5: Open the Application
+
+Open the local URL provided in the terminal, usually:
+
+```text
+http://localhost:8501
+```
+
+## 📊 Sample Output
+
+| Input Review | Predicted Sentiment |
+|---|---|
+| I love this product | Positive 😊 |
+| This food is terrible | Negative 😞 |
+| The product arrived today | Neutral 😐 |
+
+*Note: Prediction accuracy depends on the training dataset and model performance.*
+
+## 🔮 Future Scope
+- Increase the size of the training dataset.
+- Improve model accuracy.
+- Add sentiment confidence scores.
+- Integrate a larger real-world review dataset.
+- Deploy the application online.
+
+## 👩‍💻 Author
+**Shaik Ayesha Fathima**
+
+B.Tech – Artificial Intelligence and Data Science
+
+## 📜 License
+This project is developed for educational and academic purposes.
