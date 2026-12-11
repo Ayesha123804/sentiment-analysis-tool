@@ -1,0 +1,127 @@
+import pandas as pd
+import numpy as np
+import nltk
+import sklearn
+
+print("Pandas:", pd.__version__)
+print("NumPy:", np.__version__)
+print("NLTK:", nltk.__version__)
+print("Scikit-learn:", sklearn.__version__)
+
+print("All libraries installed successfully!")
+
+
+
+
+####
+import pandas as pd
+
+# Create our dataset
+data = {
+    "text": [
+        "I love this product",
+        "This food is delicious",
+        "The service was excellent",
+        "I am very happy with this purchase",
+        "The product is very bad",
+        "This food is terrible",
+        "The service was poor",
+        "I am disappointed with this product",
+        "The product arrived today",
+        "The restaurant is near my home",
+        "The food was served at 2 PM",
+        "The package contains two items"
+    ],
+
+    "sentiment": [
+        "positive",
+        "positive",
+        "positive",
+        "positive",
+        "negative",
+        "negative",
+        "negative",
+        "negative",
+        "neutral",
+        "neutral",
+        "neutral",
+        "neutral"
+    ]
+}
+
+# Convert data into a DataFrame
+df = pd.DataFrame(data)
+
+# Display the dataset
+print(df)
+
+# Display the number of rows and columns
+print("\nDataset Shape:")
+print(df.shape)
+
+# Display sentiment counts
+print("\nSentiment Counts:")
+print(df["sentiment"].value_counts())
+
+
+###
+
+import nltk
+import re
+
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+from nltk.stem import WordNetLemmatizer
+
+# Download required NLTK resources
+nltk.download('punkt_tab')
+nltk.download('stopwords')
+nltk.download('wordnet')
+
+# Initialize tools
+stop_words = set(stopwords.words('english'))
+
+# Keep negation words because they affect sentiment
+negation_words = {"not", "no", "nor", "never"}
+
+stop_words = stop_words - negation_words
+
+lemmatizer = WordNetLemmatizer()
+
+# Text preprocessing function
+def preprocess_text(text):
+
+    # Convert text to lowercase
+    text = text.lower()
+
+    # Remove punctuation and numbers
+    text = re.sub(r'[^a-zA-Z\s]', '', text)
+
+    # Tokenization
+    tokens = word_tokenize(text)
+
+    # Remove stop words
+    filtered_words = [
+        word for word in tokens
+        if word not in stop_words
+    ]
+
+    # Lemmatization
+    lemmatized_words = [
+        lemmatizer.lemmatize(word, pos='v')
+        for word in filtered_words
+    ]
+
+    # Join words into a sentence
+    cleaned_text = ' '.join(lemmatized_words)
+
+    return cleaned_text
+
+
+# Test the function
+text = "I am loving this product!!!"
+
+result = preprocess_text(text)
+
+print("Original Text:", text)
+print("Preprocessed Text:", result)
